@@ -1,0 +1,119 @@
+{
+ "bgm_offset_f": -0.45,
+ "trimBefore_rounding_bias_f": -0.44,
+ "anchors": [
+  {
+   "anchor": "cut 1\u21922 (paper lands)",
+   "frame": 166,
+   "nearest_beat_f": 165.41,
+   "error_f": 0.59,
+   "mix_track_beat_f": 165.79
+  },
+  {
+   "anchor": "cut 2\u21923",
+   "frame": 249,
+   "nearest_beat_f": 248.66,
+   "error_f": 0.34,
+   "mix_track_beat_f": 248.69
+  },
+  {
+   "anchor": "cut 3\u21924",
+   "frame": 395,
+   "nearest_beat_f": 394.25,
+   "error_f": 0.75,
+   "mix_track_beat_f": 394.27
+  },
+  {
+   "anchor": "cut 4\u21925",
+   "frame": 498,
+   "nearest_beat_f": 498.04,
+   "error_f": -0.04,
+   "mix_track_beat_f": 498.07
+  },
+  {
+   "anchor": "wipe 5\u21926",
+   "frame": 665,
+   "nearest_beat_f": 664.18,
+   "error_f": 0.82,
+   "mix_track_beat_f": 663.86
+  },
+  {
+   "anchor": "tick 1",
+   "frame": 62,
+   "nearest_beat_f": 61.97,
+   "error_f": 0.03,
+   "mix_track_beat_f": 62.0
+  },
+  {
+   "anchor": "tick 2",
+   "frame": 83,
+   "nearest_beat_f": 82.52,
+   "error_f": 0.48,
+   "mix_track_beat_f": 82.55
+  },
+  {
+   "anchor": "tick 3",
+   "frame": 104,
+   "nearest_beat_f": 103.07,
+   "error_f": 0.93,
+   "mix_track_beat_f": 103.44
+  },
+  {
+   "anchor": "answer tick 4",
+   "frame": 125,
+   "nearest_beat_f": 123.97,
+   "error_f": 1.03,
+   "mix_track_beat_f": 123.99
+  },
+  {
+   "anchor": "roll 1",
+   "frame": 270,
+   "nearest_beat_f": 269.56,
+   "error_f": 0.44,
+   "mix_track_beat_f": 269.24
+  },
+  {
+   "anchor": "roll 2",
+   "frame": 291,
+   "nearest_beat_f": 290.45,
+   "error_f": 0.55,
+   "mix_track_beat_f": 290.48
+  },
+  {
+   "anchor": "roll 3",
+   "frame": 312,
+   "nearest_beat_f": 311.35,
+   "error_f": 0.65,
+   "mix_track_beat_f": 311.03
+  },
+  {
+   "anchor": "roll 4 (3\u20136)",
+   "frame": 332,
+   "nearest_beat_f": 331.9,
+   "error_f": 0.1,
+   "mix_track_beat_f": 331.93
+  },
+  {
+   "anchor": "sheets spread (b28)",
+   "frame": 582,
+   "nearest_beat_f": 580.94,
+   "error_f": 1.06,
+   "mix_track_beat_f": 580.96
+  },
+  {
+   "anchor": "quiz tick",
+   "frame": 623,
+   "nearest_beat_f": 622.73,
+   "error_f": 0.27,
+   "mix_track_beat_f": 623.11
+  },
+  {
+   "anchor": "CTA lands",
+   "frame": 748,
+   "nearest_beat_f": 747.07,
+   "error_f": 0.93,
+   "mix_track_beat_f": 747.1
+  }
+ ],
+ "worst_abs_error_f": 1.0641790476189499
+}

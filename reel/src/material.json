@@ -1,0 +1,125 @@
+{
+  "source": "https://mathswithmrb.com/",
+  "tokens": {
+    "--navy": "#14213D",
+    "--orange": "#F26B1D",
+    "--paper": "#FFFFFF",
+    "--grid": "#DCE4F2",
+    "--grid-on-white": "#E6ECF6",
+    "--slate": "#4A5568",
+    "--surface-alt": "#F4F7FC",
+    "--text-on-dark-muted": "#C9D3E6",
+    "--ease-out": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "--font-display": "'DM Serif Display', Georgia, 'Times New Roman', serif",
+    "--font-body": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "logoTickPath": "M2 70 L15 63 L31 104 L56 3.5",
+  "logoTickViewBox": "0 0 56 111",
+  "scribblePath": "M2 9 C 60 3, 120 3, 180 7 S 270 11, 298 5",
+  "tickPath": "M3 13 L9 19 L21 4",
+  "tickViewBox": "0 0 24 24",
+  "hero": {
+    "kicker": "HSC maths tutoring · Marsden Park and online",
+    "headline": "Small groups. Real teacher. Real exam technique.",
+    "stats": []
+  },
+  "worked": {
+    "tag": "Worked example",
+    "course": "Year 12 Advanced · Integration",
+    "question": "Find the area enclosed by y = x2 and y = 2x.",
+    "lines": [
+      "x2 = 2xx(x − 2) = 0, so x = 0 or 2",
+      "A = ∫20(2x − x2) dx",
+      "= [x2 − x33]20",
+      "= 4 − 83 = 43 units2"
+    ],
+    "caption": "Every step shown. Every step checked. That's how marks are earned in the exam.",
+    "graph": {
+      "viewBox": "0 0 160 280",
+      "region": "M122,60 L117.6,77.2 L113.2,93.4 L108.8,108.8 L104.4,123.4 L100,137 L95.6,149.8 L91.2,161.6 L86.8,172.6 L82.4,182.8 L78,192 L73.6,200.4 L69.2,207.8 L64.8,214.4 L60.4,220.2 L56,225 L51.6,229 L47.2,232 L42.8,234.2 L38.4,235.6 L34,236 Z",
+      "axis": "M0 236H156M34 280V4",
+      "axisHead": "M151 232 L157 236 L151 240M30 9 L34 3 L38 9",
+      "curve": "12,225 16.4,229 20.8,232 25.2,234.2 29.6,235.6 34,236 38.4,235.6 42.8,234.2 47.2,232 51.6,229 56,225 60.4,220.2 64.8,214.4 69.2,207.8 73.6,200.4 78,192 82.4,182.8 86.8,172.6 91.2,161.6 95.6,149.8 100,137 104.4,123.4 108.8,108.8 113.2,93.4 117.6,77.2 122,60 126.4,42 130.8,23 135.2,3.2",
+      "line": [
+        16.4,
+        271.2,
+        141.8,
+        20.4
+      ],
+      "guide": "M122 60V236",
+      "grid": "M12 0V280M34 0V280M56 0V280M78 0V280M100 0V280M122 0V280M144 0V280M0 16H160M0 38H160M0 60H160M0 82H160M0 104H160M0 126H160M0 148H160M0 170H160M0 192H160M0 214H160M0 236H160M0 258H160"
+    }
+  },
+  "courses": {
+    "heading": "Every HSC maths course, from Year 10 to Extension 2",
+    "cards": [
+      {
+        "years": "Years 11–12",
+        "name": "Advanced"
+      },
+      {
+        "years": "Years 11–12",
+        "name": "Extension 1"
+      },
+      {
+        "years": "Years 11–12",
+        "name": "Standard"
+      },
+      {
+        "years": "Year 12",
+        "name": "Extension 2"
+      },
+      {
+        "years": "Year 10",
+        "name": "Year 10"
+      }
+    ]
+  },
+  "formats": {
+    "heading": "Small enough that nobody hides",
+    "groups": "3–6 students grouped by course and level. Weekly 90-minute lessons, in person in Marsden Park."
+  },
+  "hub": {
+    "heading": "Every lesson, online, 24/7",
+    "kicker": "Resource hub",
+    "pack": [
+      {
+        "title": "Notes",
+        "body": "Key ideas and fully worked examples."
+      },
+      {
+        "title": "Three-tier worksheet",
+        "body": "Foundation, Core and Challenge questions, so every student is stretched at the right level."
+      },
+      {
+        "title": "Full worked solutions",
+        "body": "Every step, not just the final answer."
+      },
+      {
+        "title": "Five-question exit quiz",
+        "body": "A quick check of what stuck."
+      },
+      {
+        "title": "One extension question",
+        "body": "A Band 6-style or enrichment problem for students who want more."
+      }
+    ]
+  },
+  "prices": {
+    "groupFrom": "$50",
+    "note": "Year 10 small group, 90 min, per student (2027 pricing)"
+  },
+  "place": "Marsden Park",
+  "hubPage": {
+    "source": "https://mathswithmrb.com/hub/",
+    "title": "Take a look inside the resource hub",
+    "sampleLesson": "Year 12 Advanced · Integral calculus · Lesson 5 · Areas between curves",
+    "tabs": [
+      "Notes",
+      "Worksheet",
+      "Solutions",
+      "Exit quiz",
+      "Extension"
+    ]
+  }
+}

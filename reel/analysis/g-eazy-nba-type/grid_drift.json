@@ -1,0 +1,27 @@
+{
+  "candidates": {
+    "0.5x": {
+      "bpm": 43.333,
+      "match": 0.88,
+      "mean_abs_ms": 8.3,
+      "drift_ms_total": 3.33,
+      "first_beat_hit": false
+    },
+    "1x": {
+      "bpm": 86.666,
+      "match": 0.86,
+      "mean_abs_ms": 8.23,
+      "drift_ms_total": 3.05,
+      "first_beat_hit": false
+    },
+    "2x": {
+      "bpm": 173.333,
+      "match": 0.5767,
+      "mean_abs_ms": 7.88,
+      "drift_ms_total": 1.86,
+      "first_beat_hit": false
+    }
+  },
+  "winner": "0.5x",
+  "reason": "highest onset coverage at the 1x/0.5x grid; 2x penalised (double-time grids always over-match hi-hats)"
+}

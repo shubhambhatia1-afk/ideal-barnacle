@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maths With Mr B reel — Direction A styleframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* Tokens taken from mathswithmrb.com :root */
+  :root{
+    --navy:#14213D; --orange:#F26B1D; --paper:#FFFFFF; --grid:#DCE4F2; --grid-on-white:#E6ECF6;
+    --slate:#4A5568; --surface-alt:#F4F7FC; --success:#1F7A4D;
+    --font-display:'DM Serif Display', Georgia, serif;
+    --font-body:'Inter', system-ui, sans-serif;
+    --font-math:'STIX Two Text', 'Times New Roman', serif;
+    --grid-size:48px; /* site uses 32px at 1x; 48px reads the same on a 1080-wide phone frame */
+    --s:.36;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#2b2f38;font-family:var(--font-body);color:#fff;padding:32px}
+  header.sheet{max-width:1240px;margin:0 auto 24px}
+  header.sheet h1{font:400 28px var(--font-display)}
+  header.sheet p{color:#c9d3e6;font-size:14px;margin-top:6px;line-height:1.5}
+  header.sheet label{font-size:14px;color:#c9d3e6;display:inline-flex;gap:8px;align-items:center;margin-top:10px;cursor:pointer}
+  .row{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+  .slot{width:calc(1080px*var(--s));height:calc(1920px*var(--s));position:relative}
+  .slot figcaption{position:absolute;top:calc(1920px*var(--s) + 10px);left:0;right:0;font-size:13px;color:#c9d3e6;text-align:center}
+  .frame{width:1080px;height:1920px;transform:scale(var(--s));transform-origin:0 0;position:absolute;top:0;left:0;overflow:hidden;
+    background-color:var(--paper);
+    background-image:linear-gradient(var(--grid-on-white) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grid-on-white) 1.5px,transparent 1.5px);
+    background-size:var(--grid-size) var(--grid-size);color:var(--navy);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  .slot{margin-bottom:40px}
+
+  /* Instagram Reels safe-zone guide */
+  .safe{position:absolute;inset:0;pointer-events:none;display:none}
+  .show-safe .safe{display:block}
+  .safe::before{content:"";position:absolute;left:0;right:0;top:0;height:220px;background:rgba(242,107,29,.12);border-bottom:3px dashed rgba(242,107,29,.7)}
+  .safe::after{content:"";position:absolute;left:0;right:0;bottom:0;height:420px;background:rgba(242,107,29,.12);border-top:3px dashed rgba(242,107,29,.7)}
+  .safe i{position:absolute;right:0;top:220px;bottom:420px;width:150px;background:rgba(242,107,29,.12);border-left:3px dashed rgba(242,107,29,.7)}
+
+  /* shared pieces */
+  .kicker{font:600 30px var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);display:flex;gap:18px;align-items:center}
+  .kicker .dash{width:56px;height:5px;background:var(--orange)}
+  .tag{display:inline-block;background:var(--orange);color:var(--navy);font:700 24px var(--font-body);letter-spacing:.14em;text-transform:uppercase;padding:10px 18px}
+  .card{background:var(--paper);border:3px solid var(--navy);box-shadow:20px 20px 0 var(--navy)}
+  .display{font-family:var(--font-display);font-weight:400;line-height:1.02;letter-spacing:-.01em}
+  .scribble{position:relative;display:inline-block;white-space:nowrap}
+  .scribble svg{position:absolute;left:-1%;width:102%;bottom:-18px;height:30px;overflow:visible}
+  .scribble path{fill:none;stroke:var(--orange);stroke-width:9;stroke-linecap:round}
+  .tick{fill:none;stroke:var(--orange);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+  .m{font-family:var(--font-math);font-style:italic}
+  .m .r{font-style:normal}
+  sup{font-size:.62em;line-height:0}
+
+  /* ===== Frame 1: the hook ===== */
+  .f1 .top{position:absolute;left:96px;top:236px;right:170px}
+  .f1 .q{margin-top:26px;font:500 40px/1.35 var(--font-body)}
+  .f1 .work{position:absolute;left:72px;right:170px;top:600px;padding:36px 48px 30px}
+  .f1 .graph{width:100%;height:400px;display:block}
+  .f1 ol{list-style:none;margin-top:26px}
+  .f1 li{display:flex;justify-content:space-between;align-items:center;font-size:52px;padding:14px 0;border-top:2px solid var(--grid)}
+  .f1 li.small{font-size:36px;color:var(--slate)}
+  .f1 li svg{width:58px;height:50px;flex:none}
+  .f1 li.writing > span{position:relative}
+  .f1 li.writing > span::after{content:"";position:absolute;right:-10px;top:10%;bottom:10%;width:5px;background:var(--orange)}
+  .f1 li.writing{color:var(--navy)}
+  .f1 li.ghost{opacity:.18}
+  .f1 .head{margin-top:30px}
+  .f1 .head .display{font-size:100px;white-space:nowrap}
+
+  /* ===== Frame 2: inside every lesson ===== */
+  .f2 .top{position:absolute;left:96px;top:250px;right:190px}
+  .f2 .top .display{font-size:104px;margin-top:30px}
+  .f2 .stack{position:absolute;left:96px;right:200px;top:640px;height:820px}
+  .f2 .sheet{position:absolute;left:0;right:0;height:250px;padding:34px 40px;display:flex;gap:30px;align-items:flex-start}
+  .f2 .sheet .no{font:400 64px/1 var(--font-display);color:var(--orange);min-width:62px}
+  .f2 .sheet h3{font:700 44px/1.15 var(--font-body)}
+  .f2 .sheet p{font:400 32px/1.35 var(--font-body);color:var(--slate);margin-top:10px}
+  .f2 .s1{top:0;transform:rotate(-2deg)}
+  .f2 .s2{top:190px;transform:rotate(1.2deg)}
+  .f2 .s3{top:380px;transform:rotate(-.6deg)}
+  .f2 .s4{top:570px;transform:rotate(0deg)}
+  .f2 .tiers{display:flex;gap:12px;margin-top:16px}
+  .f2 .tiers span{font:600 24px var(--font-body);border:2.5px solid var(--navy);padding:6px 14px}
+  .f2 .tiers span:last-child{background:var(--orange);border-color:var(--orange)}
+  .f2 .s4 .tick{position:absolute;right:40px;top:50px}
+  .f2 .foot{position:absolute;left:96px;right:190px;bottom:440px;display:flex;gap:56px}
+  .f2 .stat b{display:block;font:400 92px/1 var(--font-display)}
+  .f2 .stat span{font:500 28px var(--font-body);color:var(--slate)}
+
+  /* ===== Frame 3: end card ===== */
+  .f3{background-color:var(--navy);background-image:linear-gradient(rgba(220,228,242,.07) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(220,228,242,.07) 1.5px,transparent 1.5px)}
+  .f3 .logo{position:absolute;left:96px;top:330px;color:#fff}
+  .f3 .logo .k{font:600 34px var(--font-body);letter-spacing:.16em;text-transform:uppercase;display:block;margin-left:120px}
+  .f3 .logo .mk{display:flex;align-items:flex-end;margin-top:4px}
+  .f3 .logo svg{width:112px;height:220px}
+  .f3 .logo svg path{fill:none;stroke:var(--orange);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+  .f3 .logo .n{font:400 210px/1 var(--font-display);border-top:7px solid var(--orange);padding:0 12px 0 6px;margin-left:-6px;margin-bottom:6px}
+  .f3 .tag3{position:absolute;left:96px;right:190px;top:760px;color:#fff}
+  .f3 .tag3 .display{font-size:80px;white-space:nowrap}
+  .f3 .tag3 .display em{color:var(--orange);font-style:italic}
+  .f3 .cta{position:absolute;left:96px;right:190px;top:1110px}
+  .f3 .price{font:500 36px var(--font-body);color:#c9d3e6;margin-bottom:28px}
+  .f3 .price b{color:#fff;font-weight:700}
+  .f3 .btn{display:block;background:var(--orange);color:var(--navy);font:700 52px var(--font-body);padding:38px 44px;box-shadow:16px 16px 0 #fff;text-align:center}
+  .f3 .url{margin-top:52px;font:600 46px var(--font-body);color:#fff;letter-spacing:.01em}
+  .f3 .url span{color:var(--orange)}
+</style>
+</head>
+<body>
+<header class="sheet">
+  <h1>Direction A · “Every step shown” — still mock-ups</h1>
+  <p>Three 1080×1920 reel frames: the opening hook, a feature moment and the end card. Colours, fonts, the hard navy shadow, grid paper, orange scribble and the tick logo all come from mathswithmrb.com. These are stills only: motion is described under each frame.</p>
+  <label><input type="checkbox" id="safe"> Show Instagram safe zones (areas covered by the app's buttons and caption)</label>
+</header>
+
+<div class="row" id="row">
+
+  <!-- FRAME 1 -->
+  <figure class="slot">
+    <div class="frame f1">
+      <div class="top">
+        <div class="kicker"><span class="dash"></span>HSC maths · Year 12 Advanced</div>
+        <div class="head"><div class="display">Every step <span class="scribble">shown.<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M2 9 C 60 3, 120 3, 180 7 S 270 11, 298 5"/></svg></span></div></div>
+        <p class="q">Find the area enclosed by <span class="m">y</span> = <span class="m">x</span><sup>2</sup> and <span class="m">y</span> = 2<span class="m">x</span>.</p>
+      </div>
+      <div class="work card">
+        <svg class="graph" viewBox="0 0 800 470" aria-label="Graph of y = x squared and y = 2x">
+          <defs><clipPath id="area"><path d="M220,410 L620,90 L620,410 Z"/></clipPath></defs>
+          <!-- shaded region between curves for 0<=x<=2 -->
+          <path d="M220,410 Q420,410 620,90 L220,410 Z" fill="rgba(242,107,29,.22)"/>
+          <line x1="60" y1="410" x2="770" y2="410" stroke="#14213D" stroke-width="3"/>
+          <line x1="220" y1="460" x2="220" y2="20" stroke="#14213D" stroke-width="3"/>
+          <!-- y = x^2, exact: 200px per x unit, 80px per y unit, origin (220,410) -->
+          <path d="M100,381.2 Q385,518 670,5.2" fill="none" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+          <!-- y = 2x -->
+          <line x1="140" y1="474" x2="680" y2="42" stroke="#F26B1D" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="620" cy="90" r="11" fill="#14213D"/>
+          <text x="640" y="120" font-family="STIX Two Text, serif" font-size="34" fill="#14213D">(2, 4)</text>
+          <text x="196" y="446" font-family="STIX Two Text, serif" font-size="30" font-style="italic" fill="#14213D">O</text>
+          <text x="686" y="40" font-family="STIX Two Text, serif" font-size="32" font-style="italic" fill="#F26B1D">y = 2x</text>
+          <text x="445" y="365" font-family="STIX Two Text, serif" font-size="32" font-style="italic" fill="#14213D">y = x²</text>
+        </svg>
+        <ol>
+          <li><span><span class="m">x</span><sup>2</sup> = 2<span class="m">x</span></span><svg viewBox="0 0 58 50"><path class="tick" d="M5 28 L20 43 L53 6"/></svg></li>
+          <li class="small"><span><span class="m">x</span>(<span class="m">x</span> − 2) = 0, so <span class="m">x</span> = 0 or 2</span><svg viewBox="0 0 58 50"><path class="tick" d="M5 28 L20 43 L53 6"/></svg></li>
+          <li class="writing"><span><span class="m">A</span> = ∫<sub style="font-size:.5em">0</sub><sup>2</sup> (2<span class="m">x</span> − <span class="m">x</span><sup>2</sup>) <span class="m">dx</span></span></li>
+          <li class="ghost"><span>= 4 − 8⁄3 = 4⁄3 units<sup>2</sup></span></li>
+        </ol>
+      </div>
+      <div class="safe"><i></i></div>
+    </div>
+    <figcaption><b>1 · Hook (0–4 s)</b> — the graph draws itself, each line writes in, a tick lands beside it</figcaption>
+  </figure>
+
+  <!-- FRAME 2 -->
+  <figure class="slot">
+    <div class="frame f2">
+      <div class="top">
+        <div class="kicker"><span class="dash"></span>Resource hub · 24/7</div>
+        <div class="display">Every lesson,<br><span class="scribble">online.<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M2 9 C 60 3, 120 3, 180 7 S 270 11, 298 5"/></svg></span></div>
+      </div>
+      <div class="stack">
+        <div class="sheet card s1"><span class="no">1</span><div><h3>Notes</h3><p>Key ideas and fully worked examples.</p></div></div>
+        <div class="sheet card s2"><span class="no">2</span><div><h3>Three-tier worksheet</h3><div class="tiers"><span>Foundation</span><span>Core</span><span>Challenge</span></div></div></div>
+        <div class="sheet card s3"><span class="no">3</span><div><h3>Full worked solutions</h3><p>Every step, not just the final answer.</p></div></div>
+        <div class="sheet card s4"><span class="no">4</span><div><h3>Five-question exit quiz</h3><p>A quick check of what stuck.</p></div><svg class="tick" viewBox="0 0 58 50" width="70" height="60"><path d="M5 28 L20 43 L53 6"/></svg></div>
+      </div>
+      <div class="safe"><i></i></div>
+    </div>
+    <figcaption><b>2 · Feature (≈16–22 s)</b> — lesson-pack pages deal in one by one and settle into a stack</figcaption>
+  </figure>
+
+  <!-- FRAME 3 -->
+  <figure class="slot">
+    <div class="frame f3">
+      <div class="logo">
+        <span class="k">Maths with</span>
+        <div class="mk">
+          <svg viewBox="0 0 56 111"><path d="M2 70 L15 63 L31 104 L56 3.5"/></svg>
+          <span class="n">Mr B</span>
+        </div>
+      </div>
+      <div class="tag3"><div class="display">Small groups.<br>Real teacher.<br><em>Real exam technique.</em></div></div>
+      <div class="cta">
+        <p class="price">Group lessons from <b>$50</b> · Marsden Park &amp; online</p>
+        <span class="btn">Book a free consultation</span>
+        <p class="url">mathswithmrb<span>.com</span></p>
+      </div>
+      <div class="safe"><i></i></div>
+    </div>
+    <figcaption><b>3 · End card (last 4 s)</b> — the √ tick draws, “Mr B” settles, held 1.5 s</figcaption>
+  </figure>
+
+</div>
+<script>
+  document.getElementById('safe').addEventListener('change',e=>document.getElementById('row').classList.toggle('show-safe',e.target.checked));
+  if(location.hash==='#safe'){document.getElementById('safe').checked=true;document.getElementById('row').classList.add('show-safe')}
+</script>
+</body>
+</html>

@@ -9,6 +9,7 @@
 // clipped to the row width; slow camera push while rows rain, ending as the last row lands.
 // Adapted: the seam is 3 px (the row's border width) laid over the bottom border, and a paper
 // set-down plays per row because the approved storyboard asks for it (the card prefers none).
+// The flight drop is 72 px (demo 120) and flyers pass under landed rows (see DROP).
 // Re-skinned: rows are site course cards (3 px navy border, hard navy offset shadow whose offset
 // grows with height instead of a soft blur), orange seam without glow (Direction A: no glows).
 // Material: course names and focus from the public Courses section (no prices on screen).
@@ -37,6 +38,11 @@ const H = 140;
 const GAP = 26;
 const rowY = (i: number) => Y0 + i * (H + GAP);
 
+// Rows here are 140 px tall with 26 px gaps, so the demo's 120 px drop would carry each flyer over
+// the previous row's text and seam. They drop 72 px and pass *under* rows that have already landed
+// (z 10 − i < 20), and two rows in the air at once stack earlier-above-later, so no text ever
+// overlaps text and every row's seam stays visible.
+const DROP = 72;
 const airOf = (frame: number, cue: number) => 1 - interpolate(frame, [cue, cue + S4.fly], [0, 1], { ...clamp, easing: FLY_EASE });
 
 const RowFace: React.FC<{ r: (typeof ROWS)[number] }> = ({ r }) => (
@@ -79,14 +85,14 @@ export const Shot4Courses: React.FC<{ lead?: number }> = ({ lead = 0 }) => {
             const p = 1 - air;
             const appear = interpolate(frame, [cue, cue + 3], [0, 1], clamp);
             const scale = flying ? 1.06 - 0.065 * p : interpolate(frame, [land, land + 4], [0.995, 1], { ...clamp, easing: Easing.out(Easing.quad) });
-            const vy = 120 * (airOf(frame - 0.5, cue) - airOf(frame + 0.5, cue));
+            const vy = DROP * (airOf(frame - 0.5, cue) - airOf(frame + 0.5, cue));
             const mb = flying ? Math.min(3.2, vy * 0.22) : 0;
             const sh = 10 + 30 * air; // hard offset shadow grows with height
             row = (
               <div
                 style={{
-                  position: 'absolute', left: X, top: y, width: W, height: H, zIndex: flying ? 6 : 3, opacity: appear,
-                  transform: `perspective(900px) translateY(${(-120 * air).toFixed(2)}px) rotateX(${(16 * air).toFixed(3)}deg) scale(${scale.toFixed(4)})`,
+                  position: 'absolute', left: X, top: y, width: W, height: H, zIndex: flying ? 10 - i : 20, opacity: appear,
+                  transform: `perspective(900px) translateY(${(-DROP * air).toFixed(2)}px) rotateX(${(16 * air).toFixed(3)}deg) scale(${scale.toFixed(4)})`,
                   filter: mb > 0.25 ? `url(#row-mb-${i})` : undefined,
                 }}
               >
@@ -110,8 +116,8 @@ export const Shot4Courses: React.FC<{ lead?: number }> = ({ lead = 0 }) => {
             const op = interpolate(frame, [land, land + 2, land + 8], [1, 1, 0], clamp);
             const sw = W * spread;
             // the card's bottom-edge seam, drawn over the row's 3 px bottom border (no glow in Direction A);
-            // it sits above its own landed row (z 3) and below any row still flying in (z 6)
-            seam = <div style={{ position: 'absolute', left: X + (W - sw) / 2, top: y + H - 3, width: sw, height: 3, background: C.orange, opacity: op, zIndex: 4 }} />;
+            // it sits above its own landed row (z 20); rows still flying (z 10 − i) pass under landed rows
+            seam = <div style={{ position: 'absolute', left: X + (W - sw) / 2, top: y + H - 3, width: sw, height: 3, background: C.orange, opacity: op, zIndex: 21 }} />;
           }
 
           return (

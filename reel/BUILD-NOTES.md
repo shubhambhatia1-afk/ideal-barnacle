@@ -42,8 +42,10 @@ header of each shot file lists what was kept, adapted and re-skinned.
    half the change in word width, so "Groups of" plus the visible number stay centred.
    "Nobody hides." types from beat 16.5 and is complete for about 1.2 s.
 4. **row-embed.** The five HSC courses from the homepage.
-   - The accent seam is a 3 px orange line laid over the row's bottom border (no glow), drawn
-     below any row still flying in.
+   - The accent seam is a 3 px orange line laid over the row's bottom border (no glow).
+   - Rows drop 72 px, not the demo's 120 px, and pass under rows that have already landed. When
+     two rows are in the air at once, the earlier one stays on top. Row text never overlaps
+     other text, and every seam stays visible.
    - The camera push ends as the last row lands, so the list rests still before the cut.
 5. **card-stack.** The four parts of a hub lesson pack.
    - The spread opens vertically into styleframe frame 2's readable cascade, instead of the
@@ -133,11 +135,10 @@ start, lands on the action frame (`sfx.ts`). Re-check the offset with `scripts/m
 
 ## SFX
 
-The music ducks by about 6 dB, briefly (3 f attack, 4 f hold, 8 f release), under the
+The music ducks by about 8 dB, briefly (3 f attack, 4 f hold, 8 f release), under the
 quietest foley: the four ticks, the scribble, the sheet spread and the quiz tick. This is
 `DUCKS` in `sfx.ts`. Measured in the render against the music in the 2–10 kHz band, those
-cues now sit between 0 and +12.5 dB, except tick 2 (−3 dB) and the scribble (−1 dB). The mix
-peaks at −2 dBFS.
+cues now sit between +0.9 and +12.8 dB, except tick 2 (−3 dB). The mix peaks at −2.1 dBFS.
 
 There are 33 cues, using pen, paper and soft-press sounds only. All come from Freesound and are
 CC0, so they need no attribution; they are credited anyway in

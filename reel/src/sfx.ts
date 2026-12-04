@@ -100,7 +100,7 @@ export const SFX: SfxCue[] = [
   at(beatF(36), 'click', 0.5, 'shot 6 · CTA button lands (b36)'),
 ];
 
-// Music ducking (≈ −6 dB) around the quiet foley that the measured mix showed masked by the music:
+// Music ducking (≈ −8 dB) around the quiet foley that the measured mix showed masked by the music:
 // the four ticks, the scribble, the spread and the quiz tick. Output frames; attack 3 f before the
 // target, hold 4 f, release over 8 f.
 export const DUCKS: number[] = [
@@ -109,7 +109,7 @@ export const DUCKS: number[] = [
   s5 + S5.fan + 4,
   s5 + S5.quizTick,
 ];
-export const DUCK_GAIN = 0.5;
+export const DUCK_GAIN = 0.4;
 export const duckAt = (f: number) => {
   let g = 1;
   for (const d of DUCKS) {

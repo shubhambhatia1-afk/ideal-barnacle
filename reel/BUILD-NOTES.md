@@ -30,18 +30,39 @@ header of each shot file lists what was kept, adapted and re-skinned.
 
 1. **document-typewriter-reveal.** The homepage worked example is rebuilt as vectors.
    The working is written behind one caret, and a tick lands on each of beats 3–6. The answer
-   is 4⁄3 units². The opening is an angled close-up of the question card. The kicker and
-   headline rise in as the camera pulls back (f84–102), so the close-up never puts text in the
-   no-go zones.
-2. **paper-title-card.** Letterpress word entry, with each line pressing on a half-beat.
-3. **vertical-word-roll-blur-cycle.** 3 → 4 → 5 → 6 → "3–6." on beats 13–16, then
-   "Nobody hides." is typed in.
+   is 4⁄3 units². The opening is an angled close-up of the question card.
+   - The camera opens at zoom 1.34, rotY +12°, rotX 7°. The demo uses −18°; the angle is
+     mirrored so the left edge is nearer and the text runs away from the right-hand UI column.
+   - Block wipes are 9, 10, 14, 14 and 14 f, slower than the card's 9 f for the wide maths rows.
+   - The kicker and headline rise in as the camera pulls back (f84–102), so the close-up never
+     puts text in the no-go zones.
+2. **paper-title-card.** Letterpress word entry. Line 1 starts as the sheet lands; lines 2 and
+   3 press on beats 9 and 9.5.
+3. **vertical-word-roll-blur-cycle.** 3 → 4 → 5 → 6 → "3–6." on beats 13–16. The row glides by
+   half the change in word width, so "Groups of" plus the visible number stay centred.
+   "Nobody hides." types from beat 16.5 and is complete for about 1.2 s.
 4. **row-embed.** The five HSC courses from the homepage.
-5. **card-stack.** The four parts of a hub lesson pack. The fan opens vertically into a readable
-   cascade instead of sideways. Sheet text stays hidden while a sheet is still passing through
-   the bottom UI zone.
+   - The accent seam is a 3 px orange line laid over the row's bottom border (no glow), drawn
+     below any row still flying in.
+   - The camera push ends as the last row lands, so the list rests still before the cut.
+5. **card-stack.** The four parts of a hub lesson pack.
+   - The spread opens vertically into styleframe frame 2's readable cascade, instead of the
+     card's sideways fan with the centre card pulled out. The "hero" beat is a pen tick on the
+     exit quiz.
+   - Sheet text stays hidden while a sheet is still passing through the bottom UI zone.
 6. **brand-ink-open,** used as the close: the √ tick is drawn, "Mr B" letterpresses in, then
    the price, the CTA (lands on beat 36) and the URL.
+
+### Deliberate departures from the cards and the styleframe
+
+- **Shot 1 layout.** It copies the site's own worked example: graph left, working right. The
+  styleframe had a full-width graph with the working below. Maths sizes were raised to stay
+  readable (see Q11).
+- **Shot 4 sound.** A paper set-down plays per row because the approved storyboard asks for
+  it. The card prefers no per-row sound.
+- **Shot 5 spread.** It is a vertical cascade rather than a fan, following styleframe frame 2.
+- **The close.** It is a calm brand lockup (approved storyboard), not an energy-peak ending
+  (aesthetic rule Q8).
 
 The shot 1, 4, 5 and 6 material is rebuilt from the public pages at mathswithmrb.com and
 `/hub/`. The capture script refuses any element containing `#book`, `#about`, `footer` or a
@@ -60,9 +81,9 @@ Final-pixel heights on the 1080 × 1920 frame:
   - Kickers, tags, chips and graph labels are 32 px.
   - Course years are 32 px; course focus and hub sheet body text are 34 px.
   - Maths lines are 48 px; the factorised sub-line is 33 px.
+  - Within the maths, integral limits are 36 px, fractions 44 px, superscripts 35 px, and the
+    x³ inside the fraction is 32 px.
   - The price is 40 px, the CTA 56 px and the URL 64 px.
-- **Exception:** superscripts, fraction digits and integral limits inside the 48 px maths
-  lines follow normal maths proportions (0.5–0.72 em).
 
 Safe area: text stays out of the top 220 px, the bottom 420 px and the right 150 px. Check it
 with `python3 scripts/safe_area_check.py ../out/mrb-reel.mp4`. The script flags any dark ink,
@@ -91,8 +112,14 @@ the first snare entry, which is 12.94 s into the file.
   `public/audio/bgm/ATTRIBUTION.md`.
 - Cuts land on beats 8, 12, 19, 24 and 32.
 - Ticks, roll steps and the CTA also land on beats.
-- Back-test of the rendered file: worst error 1.79 f, inside the ±3 f limit. See
-  `analysis/backtest.json`.
+- Back-test of the rendered file: worst error 1.06 f, inside the ±3 f limit. See
+  `analysis/backtest.json`. Run it with
+  `python3 scripts/beat_backtest.py ../out/mrb-reel.mp4 ../out/mrb-reel-sfx-only.mp4`.
+  - The script isolates the music as (with-music − SFX-only) and cross-correlates it with the
+    source over lags of both signs.
+  - An earlier version searched positive lags only and reported a false +1.19 f.
+- The music sits −0.45 f early in the render. That is the whole-frame rounding of
+  `trimBefore` (390 against an ideal 389.56), which can't be finer than one frame.
 
 ## Audio output offset
 
@@ -105,6 +132,12 @@ The music and every SFX start 1.28 f earlier to compensate. The source beat valu
 start, lands on the action frame (`sfx.ts`). Re-check the offset with `scripts/measure_offset.py`.
 
 ## SFX
+
+The music ducks by about 6 dB, briefly (3 f attack, 4 f hold, 8 f release), under the
+quietest foley: the four ticks, the scribble, the sheet spread and the quiz tick. This is
+`DUCKS` in `sfx.ts`. Measured in the render against the music in the 2–10 kHz band, those
+cues now sit between 0 and +12.5 dB, except tick 2 (−3 dB) and the scribble (−1 dB). The mix
+peaks at −2 dBFS.
 
 There are 33 cues, using pen, paper and soft-press sounds only. All come from Freesound and are
 CC0, so they need no attribution; they are credited anyway in

@@ -43,7 +43,8 @@ export const TRANSITIONS = {
 // ── Shot-local key frames (frame numbers relative to the shot's own start) ──
 
 // Shot 1 · worked example (document-typewriter-reveal). Blocks are written one at a time
-// behind a single caret; each block's wipe is the card's 9 f with bezier(0.4,0,0.6,1).
+// behind a single caret with the card's bezier(0.4,0,0.6,1) wipe: the card's 9 f for the short first
+// line, 10 f for the sub-line and 14 f for the wide maths rows.
 export const S1 = {
   graphDraw: [0, 40] as const,
   headIn: [84, 102] as const, // kicker + headline rise in as the camera pulls back (kept out of the close-up)
@@ -60,10 +61,10 @@ export const S1 = {
   scribble: [beatF(6) + 2, beatF(6) + 14] as const, // 127–139
 } as const;
 
-// Shot 2 · paper title card. Each line's first word presses down (≈5 f into its 9 f entry) on
-// b8.5 / b9 / b9.5 (176 / 187 / 197).
+// Shot 2 · paper title card. Each line's first word presses down ≈5 f into its 9 f entry: line 1 as
+// the sheet settles (f172), lines 2 and 3 on b9 / b9.5 (187 / 197).
 export const S2 = {
-  lineStarts: [5, 16, 26],
+  lineStarts: [1, 16, 26], // line 1 starts as the sheet lands (no blank sheet), lines 2–3 on b9 / b9.5
   wordGap: 4,
   wordDur: 9,
   dash: [40, 58] as const,
@@ -73,8 +74,10 @@ export const S2 = {
 export const S3 = {
   steps: [beatF(13), beatF(14), beatF(15), beatF(16)].map((f) => f - beatF(12)), // 21, 42, 63, 83
   window: 16,
-  typeStart: beatF(17) - beatF(12), // 104
-  typePerChar: 1.4,
+  // "Nobody hides." types from b16.5 (just after "3–6." settles) at 1.1 f/char, done ≈ f108,
+  // so the complete line holds ≥ 1.2 s before the cut (design-spec: ≥ 1 s read time)
+  typeStart: Math.round(beatT(16.5) * FPS) - beatF(12), // 94
+  typePerChar: 1.1,
 } as const;
 
 // Shot 4 · row embed (card cues 12/22/31/39/46, fly 12 f).

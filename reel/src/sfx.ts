@@ -72,10 +72,11 @@ export const SFX: SfxCue[] = [
   ...S1.blocks.map((b, i) =>
     span(s1 + b.cue, b.wipe + 2, i % 2 ? 'writeB' : 'writeA', [0.5, 0.42, 0.46, 0.4, 0.38][i], i % 2 ? 0.25 : 0.12, `shot 1 · pen writes block ${i + 1}`),
   ),
-  // soft pen tick per ✓ (on beats b3–b6), alternating samples, stepped down
-  ...S1.ticks.map((t, i) => at(s1 + t, i % 2 ? 'tickB' : 'tickA', [0.55, 0.6, 0.48, 0.55][i], `shot 1 · tick ${i + 1} lands`)),
+  // soft pen tick per ✓ (on beats b3–b6), alternating samples; they build to the answer tick and
+  // the music ducks under each one (DUCKS below) so the light pencil marks stay audible
+  ...S1.ticks.map((t, i) => at(s1 + t, i % 2 ? 'tickB' : 'tickA', [0.8, 0.85, 1.0, 1.0][i], `shot 1 · tick ${i + 1} lands`)),
   // marker swipe under "shown."
-  at(s1 + Math.round((S1.scribble[0] + S1.scribble[1]) / 2), 'underline', 0.5, 'shot 1 · scribble under "shown."', { trim: 1.2, durationInFrames: 18, fadeOut: 5 }),
+  at(s1 + Math.round((S1.scribble[0] + S1.scribble[1]) / 2), 'underline', 0.9, 'shot 1 · scribble under "shown."', { trim: 1.2, durationInFrames: 18, fadeOut: 5 }),
   // ── 1 → 2: the next sheet slides up and lands on b8
   at(TRANSITIONS.paperUp.to, 'slide', 0.42, 'transition · paper slides up (lands on b8)', { trim: 0.8, durationInFrames: 20, fadeOut: 6 }),
   // ── Shot 2 · soft paper thump as each line presses down (b8.5 / b9 / b9.5)
@@ -91,10 +92,33 @@ export const SFX: SfxCue[] = [
       ? at(s5 + st + 7, 'flickB', [0.5, 0.45, 0.4, 0.36][i], `shot 5 · sheet ${i + 1} lands`)
       : at(s5 + st + 7, 'slide', [0.42, 0.38, 0.34, 0.3][i], `shot 5 · sheet ${i + 1} lands`, { trim: 0.9, durationInFrames: 14, fadeOut: 4 }),
   ),
-  at(s5 + S5.fan + 4, 'flickA', 0.3, 'shot 5 · sheets spread'),
-  at(s5 + S5.quizTick, 'tickA', 0.5, 'shot 5 · tick on the exit quiz'),
+  at(s5 + S5.fan + 4, 'flickA', 0.75, 'shot 5 · sheets spread'),
+  at(s5 + S5.quizTick, 'tickA', 1.0, 'shot 5 · tick on the exit quiz'),
   // ── Shot 6 · pen stroke on the √ tick, soft press on the wordmark, light click on the button
   span(s6 + S6.tick[0], S6.tick[1] - S6.tick[0] + 4, 'logoStroke', 0.45, 0.15, 'shot 6 · √ tick drawn'),
   at(s6 + S6.wordmark + 7, 'press', 0.55, 'shot 6 · "Mr B" presses in'),
   at(beatF(36), 'click', 0.5, 'shot 6 · CTA button lands (b36)'),
 ];
+
+// Music ducking (≈ −6 dB) around the quiet foley that the measured mix showed masked by the music:
+// the four ticks, the scribble, the spread and the quiz tick. Output frames; attack 3 f before the
+// target, hold 4 f, release over 8 f.
+export const DUCKS: number[] = [
+  ...S1.ticks.map((t) => s1 + t),
+  s1 + Math.round((S1.scribble[0] + S1.scribble[1]) / 2),
+  s5 + S5.fan + 4,
+  s5 + S5.quizTick,
+];
+export const DUCK_GAIN = 0.5;
+export const duckAt = (f: number) => {
+  let g = 1;
+  for (const d of DUCKS) {
+    const x = f - d;
+    let k = 0;
+    if (x >= -3 && x < 0) k = (x + 3) / 3;
+    else if (x >= 0 && x <= 4) k = 1;
+    else if (x > 4 && x < 12) k = 1 - (x - 4) / 8;
+    g = Math.min(g, 1 - (1 - DUCK_GAIN) * k);
+  }
+  return g;
+};

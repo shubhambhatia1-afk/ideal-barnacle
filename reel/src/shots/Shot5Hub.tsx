@@ -77,8 +77,10 @@ export const Shot5Hub: React.FC<{ lead?: number }> = ({ lead = 0 }) => {
             const rot = mix(jitR + tilt, ANGLES[i], fan);
             const ty = mix(STACK_Y + jitY, i * STEP, fan);
             const sh = 20 + 26 * (y / DROP);
-            // the paper may pass through the bottom zone in flight; its words stay hidden until the sheet's foot clears it
-            const textOp = clamp01((SAFE_BOTTOM - (TOP + ty + y + dip + SH)) / 50);
+            // the paper may pass through the bottom zone in flight; its words stay hidden until the sheet's
+            // foot clears it. Measured against the pile position (not the spread), so once a sheet has
+            // left the zone its text stays fully opaque, including in the cascade (the 4th sheet rests at 1470).
+            const textOp = clamp01((SAFE_BOTTOM - (TOP + STACK_Y + jitY + y + SH)) / 50);
             return (
               <div
                 key={i}

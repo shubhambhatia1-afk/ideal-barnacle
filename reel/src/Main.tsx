@@ -1,8 +1,8 @@
 import React from 'react';
-import { AbsoluteFill, Sequence, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Easing, Sequence, useCurrentFrame } from 'remotion';
 import type { ReelProps } from './Root';
 import { SHOTS, TRANSITIONS } from './timeline';
-import { SITE_EASE, clamp01 } from './lib/motion';
+import { clamp01 } from './lib/motion';
 import { SAFE } from './tokens';
 import { Shot1Worked } from './shots/Shot1Worked';
 import { Shot2Title } from './shots/Shot2Title';
@@ -15,10 +15,13 @@ import { Soundtrack } from './Soundtrack';
 const span = (from: number, to: number) => ({ from, durationInFrames: to - from });
 
 // Shot 1 → 2: shot 2's sheet slides up over shot 1 and lands on beat 8; shot 1 drifts up a little.
+// Symmetric in-out ease: the sheet travels the whole 14 f (an expo-out covered the frame in
+// ~5 f and then left half a second of blank paper before the first word).
+const SLIDE_EASE = Easing.bezier(0.45, 0, 0.55, 1);
 const PaperUp: React.FC<{ children: React.ReactNode; under?: boolean; seqFrom: number }> = ({ children, under, seqFrom }) => {
   const f = useCurrentFrame() + seqFrom; // absolute frame
   const { from, to } = TRANSITIONS.paperUp;
-  const t = SITE_EASE(clamp01((f - from) / (to - from)));
+  const t = SLIDE_EASE(clamp01((f - from) / (to - from)));
   const y = under ? -90 * t : (1 - t) * 1920;
   return <AbsoluteFill style={{ transform: `translateY(${y.toFixed(2)}px)` }}>{children}</AbsoluteFill>;
 };

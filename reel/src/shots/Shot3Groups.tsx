@@ -6,10 +6,11 @@
 //  - distance channels: blur 3d (d<1) / 3+2·min(d−1,1) (d≥1), opacity 1−0.65d / max(.1,.35−.23(d−1)),
 //    roll-speed vertical motion blur ≤4, drum squash ≤14 %, vertical-only feGaussianBlur
 //  - colour 1−2.4d: only the settled word takes colour; stem and wheel share size and weight;
-//    stem is pinned (flex + fixed mask width sized for the longest word "3–6.")
+//    stem never jumps (flex + fixed mask width sized for the longest word "3–6.")
 // Adapted: 5 entries / 4 steps (3 → 4 → 5 → 6 → 3–6), steps start on beats b13–b16. Settled
 // interim numbers ink to navy; only the answer "3–6." dyes orange (storyboard). No end fade:
-// the storyboard cuts on the beat. "Nobody hides." types in underneath (site copy:
+// the storyboard cuts on the beat. The stem + visible word are kept centred: the row glides by
+// half the change in word width, following the roll's own progress p (no step jumps). "Nobody hides." types in underneath (site copy:
 // "Small enough that nobody hides").
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
@@ -35,6 +36,25 @@ const reelAt = (f: number) => {
 
 const NOBODY = 'Nobody hides.';
 
+// Width of each roll word at the final font (fonts are loaded before rendering starts), so the
+// stem + visible word stay centred in the safe column as the roll moves from "3." to "3–6.".
+let widths: number[] | null = null;
+const wordWidths = () => {
+  if (widths) return widths;
+  const ctx = document.createElement('canvas').getContext('2d');
+  if (!ctx) return WORDS.map(() => MASK_W);
+  ctx.font = `${FONT}px ${F.display}`;
+  widths = WORDS.map((w) => ctx.measureText(w).width * (1 - 0.01)); // letterSpacing −0.01em ≈ −1 %
+  return widths;
+};
+const visibleWidth = (p: number) => {
+  const w = wordWidths();
+  const i = Math.max(0, Math.min(w.length - 1, Math.floor(p)));
+  const j = Math.min(w.length - 1, i + 1);
+  const t = clamp01(p - i);
+  return w[i] + (w[j] - w[i]) * t;
+};
+
 export const Shot3Groups: React.FC<{ lead?: number }> = ({ lead = 0 }) => {
   const frame = useCurrentFrame() - lead;
   const p = reelAt(frame);
@@ -49,7 +69,7 @@ export const Shot3Groups: React.FC<{ lead?: number }> = ({ lead = 0 }) => {
   return (
     <AbsoluteFill style={{ ...gridPaper() }}>
       <div style={{ position: 'absolute', left: 72, width: 858, top: 220, height: 1280, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 30, fontFamily: F.display, fontSize: FONT, color: C.navy, letterSpacing: '-0.01em' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 30, fontFamily: F.display, fontSize: FONT, color: C.navy, letterSpacing: '-0.01em', transform: `translateX(${((MASK_W - visibleWidth(p)) / 2).toFixed(2)}px)` }}>
           <div style={{ whiteSpace: 'nowrap' }}>Groups of</div>
           <div
             style={{

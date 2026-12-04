@@ -6,7 +6,9 @@
 // vertical motion blur ≤3.2 px from row speed; empty slot patch + faint dashed slot frame that
 // brightens as its row approaches and disappears 2 f after touchdown (pitfall: rows land in real
 // slots, Q9); bottom-edge accent seam opening from the centre over 5 f (out cubic), gone by 8 f,
-// clipped to the row width; slow camera push while rows rain (page always fills the frame).
+// clipped to the row width; slow camera push while rows rain, ending as the last row lands.
+// Adapted: the seam is 3 px (the row's border width) laid over the bottom border, and a paper
+// set-down plays per row because the approved storyboard asks for it (the card prefers none).
 // Re-skinned: rows are site course cards (3 px navy border, hard navy offset shadow whose offset
 // grows with height instead of a soft blur), orange seam without glow (Direction A: no glows).
 // Material: course names and focus from the public Courses section (no prices on screen).
@@ -15,7 +17,7 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from 'remotion';
 import { C, F, gridPaper } from '../tokens';
 import { Kicker } from '../components';
 import { EASE, mix, ramp } from '../lib/motion';
-import { S4, dur } from '../timeline';
+import { S4 } from '../timeline';
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const FLY_EASE = Easing.bezier(0.5, 0, 0.8, 0.75);
@@ -49,9 +51,10 @@ const RowFace: React.FC<{ r: (typeof ROWS)[number] }> = ({ r }) => (
 
 export const Shot4Courses: React.FC<{ lead?: number }> = ({ lead = 0 }) => {
   const frame = useCurrentFrame() - lead;
-  const total = dur('s4_courses');
   // camera: slow push 1 → 1.035 across the shot, about the content centre (stays inside safe area)
-  const zoom = mix(1, 1.035, ramp(frame, 0, total, EASE.smooth));
+  // the push ends as the last row lands, so the list rests still before the cut (≥ 0.5 s)
+  const lastLand = S4.cues[S4.cues.length - 1] + S4.fly;
+  const zoom = mix(1, 1.035, ramp(frame, 0, lastLand, EASE.smooth));
   const headIn = ramp(frame, 0, 14, EASE.out);
 
   return (
@@ -82,7 +85,7 @@ export const Shot4Courses: React.FC<{ lead?: number }> = ({ lead = 0 }) => {
             row = (
               <div
                 style={{
-                  position: 'absolute', left: X, top: y, width: W, height: H, zIndex: 3, opacity: appear,
+                  position: 'absolute', left: X, top: y, width: W, height: H, zIndex: flying ? 6 : 3, opacity: appear,
                   transform: `perspective(900px) translateY(${(-120 * air).toFixed(2)}px) rotateX(${(16 * air).toFixed(3)}deg) scale(${scale.toFixed(4)})`,
                   filter: mb > 0.25 ? `url(#row-mb-${i})` : undefined,
                 }}
@@ -94,7 +97,7 @@ export const Shot4Courses: React.FC<{ lead?: number }> = ({ lead = 0 }) => {
                     </filter>
                   </svg>
                 )}
-                <div style={{ position: 'absolute', inset: 0, background: C.paper, border: `3px solid ${C.navy}`, boxSizing: 'border-box', boxShadow: `${sh.toFixed(1)}px ${sh.toFixed(1)}px 0 rgba(20,33,61,${(1 - 0.55 * air).toFixed(3)})` }}>
+                <div style={{ position: 'absolute', inset: 0, background: C.paper, border: `3px solid ${C.navy}`, boxSizing: 'border-box', boxShadow: `${sh.toFixed(1)}px ${sh.toFixed(1)}px 0 ${C.navy}` }}>
                   <RowFace r={r} />
                 </div>
               </div>
@@ -105,8 +108,10 @@ export const Shot4Courses: React.FC<{ lead?: number }> = ({ lead = 0 }) => {
           if (frame >= land && frame < land + 8) {
             const spread = interpolate(frame, [land, land + 5], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
             const op = interpolate(frame, [land, land + 2, land + 8], [1, 1, 0], clamp);
-            const sw = (W - 6) * spread;
-            seam = <div style={{ position: 'absolute', left: X + 3 + (W - 6 - sw) / 2, top: y + H - 8, width: sw, height: 5, background: C.orange, opacity: op, zIndex: 4 }} />;
+            const sw = W * spread;
+            // the card's bottom-edge seam, drawn over the row's 3 px bottom border (no glow in Direction A);
+            // it sits above its own landed row (z 3) and below any row still flying in (z 6)
+            seam = <div style={{ position: 'absolute', left: X + (W - sw) / 2, top: y + H - 3, width: sw, height: 3, background: C.orange, opacity: op, zIndex: 4 }} />;
           }
 
           return (

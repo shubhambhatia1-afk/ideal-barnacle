@@ -2,8 +2,12 @@
 // Source of tuned values: demos/ui-entrance/document-typewriter-reveal/DocumentTypewriterReveal.tsx
 // Kept from the demo: paper-coloured mask that shrinks right-anchored with bezier(0.4,0,0.6,1);
 // exactly one caret, riding the reveal edge only inside the text width and fading 2 f after its
-// block; 8 f idle caret blink before the first block; monotone Hermite camera starting at
-// zoom 1.42 / rotY −18° / rotX 8° (card pitfall: never >1.6× at open) with layout-level CSS zoom (Q2).
+// block; 8 f idle caret blink before the first block; monotone Hermite camera with layout-level
+// CSS zoom (Q2), opening close and angled (card pitfall: never >1.6× at open).
+// Adapted: opening at zoom 1.34 / rotY +12° / rotX 7° (mirrored from the demo's −18° so the near
+// edge is the left one and the card's text runs away from the right-hand Reels UI column);
+// block wipes 9/10/14/14/14 f (the card's 9 f for the short first line, longer for the wide
+// maths rows so the writing stays followable); kicker and headline rise in during the pull-back.
 // Re-skinned to Direction A: grid paper instead of the aurora stage, 3 px navy border + hard
 // 20 px offset shadow instead of glow/backlight, orange caret/ticks, no dust/grain.
 // Material: vector rebuild of the homepage worked example (exact site SVG geometry from
@@ -24,7 +28,7 @@ const PAGE_H = 1920;
 const CARD = { x: 72, y: 560, w: 838 };
 const PAD = 40;
 const G = material.worked.graph;
-const GSCALE = 1.6; // site graph is 160×280 → 256×448
+const GSCALE = 1.5; // site graph is 160×280 → 240×420
 const GW = 160 * GSCALE;
 const GH = 280 * GSCALE;
 
@@ -52,10 +56,10 @@ const M: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = 
 );
 const R: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ fontFamily: F.math, fontStyle: 'normal' }}>{children}</span>;
 const Sup: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span style={{ fontSize: '0.62em', verticalAlign: '0.62em', lineHeight: 0, fontStyle: 'normal', fontFamily: F.math }}>{children}</span>
+  <span style={{ fontSize: '0.72em', verticalAlign: '0.6em', lineHeight: 0, marginLeft: '0.06em', fontStyle: 'normal', fontFamily: F.math }}>{children}</span>
 );
 const Frac: React.FC<{ n: React.ReactNode; d: React.ReactNode }> = ({ n, d }) => (
-  <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', verticalAlign: 'middle', fontSize: '0.72em', lineHeight: 1.05, margin: '0 0.12em', fontFamily: F.math, fontStyle: 'normal' }}>
+  <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', verticalAlign: 'middle', fontSize: '0.92em', lineHeight: 1.0, margin: '0 0.1em', fontFamily: F.math, fontStyle: 'normal' }}>
     <span style={{ padding: '0 0.15em' }}>{n}</span>
     <span style={{ borderTop: `0.07em solid ${C.navy}`, padding: '0 0.15em', alignSelf: 'stretch', textAlign: 'center' }}>{d}</span>
   </span>
@@ -64,7 +68,7 @@ const Big: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <span style={{ fontFamily: F.math, fontStyle: 'normal', fontSize: '1.3em', verticalAlign: '-0.08em' }}>{children}</span>
 );
 const Lims: React.FC<{ hi: string; lo: string }> = ({ hi, lo }) => (
-  <span style={{ display: 'inline-flex', flexDirection: 'column', verticalAlign: 'middle', fontSize: '0.5em', lineHeight: 1.25, marginLeft: '0.05em', fontFamily: F.math, fontStyle: 'normal' }}>
+  <span style={{ display: 'inline-flex', flexDirection: 'column', verticalAlign: 'middle', fontSize: '0.75em', lineHeight: 0.95, marginLeft: '0.16em', marginRight: '0.04em', fontFamily: F.math, fontStyle: 'normal' }}>
     <span>{hi}</span>
     <span>{lo}</span>
   </span>
@@ -128,9 +132,9 @@ const Graph: React.FC<{ frame: number }> = ({ frame }) => {
         <path d={G.guide} stroke={C.navy} strokeWidth={1} strokeDasharray="3 3" fill="none" />
         <circle cx={34} cy={236} r={3.4} fill={C.navy} />
         <circle cx={122} cy={60} r={3.4} fill={C.navy} />
-        <text x={40} y={259} fontFamily={F.math} fontSize={20} fill={C.navy}>O</text>
-        <text x={114} y={52} textAnchor="end" fontFamily={F.math} fontSize={20} fill={C.navy}>(2, 4)</text>
-        <text x={117} y={259} fontFamily={F.math} fontSize={20} fill={C.navy}>2</text>
+        <text x={40} y={262} fontFamily={F.math} fontSize={21.5} fill={C.navy}>O</text>
+        <text x={114} y={50} textAnchor="end" fontFamily={F.math} fontSize={21.5} fill={C.navy}>(2, 4)</text>
+        <text x={117} y={262} fontFamily={F.math} fontSize={21.5} fill={C.navy}>2</text>
       </g>
     </svg>
   );
@@ -188,7 +192,7 @@ export const Shot1Worked: React.FC = () => {
           <R>= 4 − </R>
           <Frac n="8" d="3" />
           <R> = </R>
-          <span style={{ display: 'inline-block', padding: '2px 10px', outline: `3px solid rgba(20,33,61,${answerBox})`, outlineOffset: 0 }}>
+          <span style={{ display: 'inline-block', padding: '2px 8px', outline: `3px solid rgba(20,33,61,${answerBox})`, outlineOffset: 0 }}>
             <Frac n="4" d="3" />
             <R> units</R>
             <Sup>2</Sup>
@@ -244,7 +248,7 @@ export const Shot1Worked: React.FC = () => {
               <div style={{ flex: 'none' }}>
                 <Graph frame={frame} />
               </div>
-              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', borderRight: `2px solid rgba(242,107,29,0.45)` }}>
+              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', paddingRight: 10, borderRight: `2px solid rgba(242,107,29,0.45)` }}>
                 {rows.map((r, i) => (
                   <div key={i} style={{ height: ROW_H, display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: i ? `2px solid ${C.grid}` : 'none', fontSize: MAIN, lineHeight: 1.1, position: 'relative' }}>
                     <div style={{ position: 'relative' }}>

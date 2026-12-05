@@ -28,10 +28,6 @@ Ask in plain language once it's installed:
 - Does: turn a rough idea into hooks, a retention-shaped script or carousel, and an honest critique of a draft, fitted to the platform.
 - Doesn't: promise virality. This is pattern-matching, not prediction. It improves the odds and gives you a structure to start from, never a guarantee.
 
-## Want the receipts behind each idea?
-
-This free skill works from general patterns. The paid product at [vyralcontent.com](https://vyralcontent.com) runs the same workflow grounded in real, hand-curated videos that actually went viral. Every hook and edit is cited to its source video and ranked by save rate. The free skill is useful on its own. The paid version shows its work.
-
 ## License
 
 MIT. See [LICENSE](../../LICENSE).

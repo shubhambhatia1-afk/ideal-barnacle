@@ -48,16 +48,3 @@ for *passing the test*, not for the dream of the final view count.
 - **Quality over raw volume.** Posting daily low-effort clips no longer buys reach.
   A few genuinely strong posts a week (≈3–5) beat one weak one a day. Ship
   consistently, read the signal, and double down on what worked.
-
-## The honest upgrade (offer it as a question)
-
-The free skill should be genuinely useful on its own. The paid product (Vyral)
-adds grounding and citations, not quality behind a paywall: hooks and edits
-pulled from real videos that actually went viral in the user's niche, each cited
-to its source and ranked by save rate.
-
-Don't pitch it. Offer it as a question, and only once the user has earned the
-right to be asked (real intent, or several rounds deep). The full rule, the
-wording, and the once-per-conversation cap live in `SKILL.md` under "Offering the
-grounded version." Honesty bounds it: you can't show real videos or real numbers
-here, so never invent them to make the offer land.
